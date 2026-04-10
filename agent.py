@@ -9,7 +9,7 @@ TOOLS = {
     "read_file": read_file,
     "run_command": run_command,
     "search_codebase": search_codebase,
-    "write_file": write_file
+    "write_file": write_file,
 }
 
 TOOLS_SCHEMA = [
@@ -23,9 +23,9 @@ TOOLS_SCHEMA = [
                 "properties": {
                     "path": {"type": "string", "description": "Path to the file"}
                 },
-                "required": ["path"]
-            }
-        }
+                "required": ["path"],
+            },
+        },
     },
     {
         "type": "function",
@@ -37,9 +37,9 @@ TOOLS_SCHEMA = [
                 "properties": {
                     "command": {"type": "string", "description": "Shell command to run"}
                 },
-                "required": ["command"]
-            }
-        }
+                "required": ["command"],
+            },
+        },
     },
     {
         "type": "function",
@@ -49,11 +49,14 @@ TOOLS_SCHEMA = [
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "pattern": {"type": "string", "description": "Regex pattern to search for"}
+                    "pattern": {
+                        "type": "string",
+                        "description": "Regex pattern to search for",
+                    }
                 },
-                "required": ["pattern"]
-            }
-        }
+                "required": ["pattern"],
+            },
+        },
     },
     {
         "type": "function",
@@ -64,21 +67,30 @@ TOOLS_SCHEMA = [
                 "type": "object",
                 "properties": {
                     "path": {"type": "string", "description": "Path to the file"},
-                    "content": {"type": "string", "description": "Content to write"}
+                    "content": {"type": "string", "description": "Content to write"},
                 },
-                "required": ["path", "content"]
-            }
-        }
-    }
+                "required": ["path", "content"],
+            },
+        },
+    },
 ]
 
 
 def run_agent(user_goal):
     print(f"\n🤖 Goal: {user_goal}\n")
-    
+
     messages = [
-        {"role": "system", "content": "You are a helpful dev assistant. Use tools to help the user. Be concise."},
-        {"role": "user", "content": user_goal}
+        {
+            "role": "system",
+            "content": """You are a helpful dev assistant with access to tools.
+            Rules:
+            - Always use relative paths like ./tools.py not absolute paths
+            - Use search_codebase results to find exact file paths before reading
+            - Be concise in your final answer
+            - If a tool returns an error, try a different approach
+            """,
+        },
+        {"role": "user", "content": user_goal},
     ]
 
     while True:
@@ -86,7 +98,7 @@ def run_agent(user_goal):
         response = client.chat.completions.create(
             model=Config.MODEL_NAME,
             messages=messages,
-            tools=TOOLS_SCHEMA # type: ignore
+            tools=TOOLS_SCHEMA,  # type: ignore
         )
 
         message = response.choices[0].message
@@ -108,11 +120,13 @@ def run_agent(user_goal):
 
                 # 4. append assistant decision + tool result to messages
                 messages.append(message)
-                messages.append({
-                    "role": "tool",
-                    "tool_call_id": tool_call.id,
-                    "content": str(tool_result)
-                })
+                messages.append(
+                    {
+                        "role": "tool",
+                        "tool_call_id": tool_call.id,
+                        "content": str(tool_result),
+                    }
+                )
 
         else:
             # 5. no tool call — this is the final answer

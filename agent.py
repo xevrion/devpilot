@@ -86,7 +86,7 @@ def run_agent(user_goal):
         response = client.chat.completions.create(
             model=Config.MODEL_NAME,
             messages=messages,
-            tools=TOOLS_SCHEMA
+            tools=TOOLS_SCHEMA # type: ignore
         )
 
         message = response.choices[0].message

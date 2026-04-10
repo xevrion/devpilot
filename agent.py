@@ -114,7 +114,7 @@ def run_agent(user_goal):
                 # 3. run the tool
                 if tool_name in TOOLS:
                     tool_result = TOOLS[tool_name](**tool_args)
-                    print(f"✅ Result: {tool_result[:100]}...")  # print first 100 chars
+                    print(f"✅ Result: {tool_result}...")  # print first 100 chars
                 else:
                     tool_result = f"Error: Unknown tool {tool_name}"
 

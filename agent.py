@@ -93,13 +93,27 @@ def run_agent(user_goal):
         {"role": "user", "content": user_goal},
     ]
 
+    max_iterations = 10  # ← add this
+    iteration = 0        # ← and this
+
+
     while True:
         # 1. call groq
-        response = client.chat.completions.create(
-            model=Config.MODEL_NAME,
-            messages=messages,
-            tools=TOOLS_SCHEMA,  # type: ignore
-        )
+        if iteration >= max_iterations:    # ← and this check
+            print("⚠️  Max iterations reached")
+            break
+        iteration += 1
+        
+        try:    
+            response = client.chat.completions.create(
+                model=Config.MODEL_NAME,
+                messages=messages,
+                tools=TOOLS_SCHEMA,  # type: ignore
+                max_tokens=4096
+            )
+        except Exception as e:
+            print(f"❌ API Error: {e}")
+            break
 
         message = response.choices[0].message
 

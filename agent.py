@@ -80,16 +80,16 @@ def run_agent(user_goal):
     print(f"\n🤖 Goal: {user_goal}\n")
 
     messages = [
-        {
-            "role": "system",
-            "content": """You are a helpful dev assistant with access to tools.
-            Rules:
-            - Always use relative paths like ./tools.py not absolute paths
-            - Use search_codebase results to find exact file paths before reading
-            - Be concise in your final answer
-            - If a tool returns an error, try a different approach
-            """,
-        },
+        {"role": "system", "content": """You are a helpful dev assistant with access to tools.
+        Rules:
+        - Always use relative paths like ./tools.py not absolute paths
+        - Use simple search patterns like 'def ' not complex regex
+        - ALWAYS read relevant files before writing anything
+        - When writing a file, write the COMPLETE content in ONE single write_file call
+        - Never write a file in chunks or multiple times
+        - Be concise in your final answer
+        - If a tool returns an error, try a different approach
+        """},
         {"role": "user", "content": user_goal},
     ]
 

@@ -1,60 +1,52 @@
-## Functions
+# What is devpilot
 
-### `read_file`
-Read the contents of a file.
+devpilot is a CLI agentic tool powered by Groq and Llama 4. It helps you with various tasks by providing a simple command-line interface.
 
- * Parameters: `path` (str, required) - Path to the file
+# How it works
 
- * Returns: Contents of the file as a string
+devpilot works by using a reasoning loop. Here's a high-level overview of the process:
 
-### `run_command`
-Run a shell command and return output.
+1. The user provides a goal or task to be accomplished.
+2. The system uses Llama 4 to generate a plan of action to achieve the goal.
+3. The system executes the plan by calling various tools and functions.
+4. The system iteratively refines its plan based on the results of the tool calls.
+5. The system provides the final answer or result to the user.
 
- * Parameters: `command` (str, required) - Shell command to run
+# Setup
 
- * Returns: Output of the command as a string
+To use devpilot, follow these steps:
 
-### `search_codebase`
-Search for a pattern across all Python files.
+1. Clone the repository: `git clone https://github.com/your-repo/devpilot.git`
+2. Create a virtual environment: `python -m venv venv`
+3. Activate the virtual environment: `source venv/bin/activate`
+4. Install the required packages: `pip install groq python-dotenv`
+5. Add your GROQ_API_KEY to a `.env` file in the root of the repository
 
- * Parameters: `pattern` (str, required) - Regex pattern to search for
+# Usage
 
- * Returns: File paths where the pattern was found as a list of strings
+Here are some example commands you can use with devpilot:
 
-### `write_file`
-Write content to a file.
+* `python main.py "Write a hello world python script"`
+* `python main.py "Search for todos in all python files"`
+* `python main.py "Count lines of code in main.py"`
+* `python main.py "Replace all instances of print with logging in tools.py"`
 
- * Parameters: `content` (str, required), `path` (str, required) - Content and path to the file
+# Tools
 
- * Returns: None
+devpilot comes with the following tools:
 
-## Function Examples
+| Tool | Description |
+| --- | --- |
+| read_file | Read the contents of a file |
+| run_command | Run a shell command and return output |
+| search_codebase | Search for a pattern across all Python files |
+| write_file | Write content to a file |
 
-See examples in the Getting Started section.
+# Tech stack
 
-## Contributing
+devpilot is built using the following technologies:
 
- * Fork the repository and make your changes
-
- * Submit a pull request
-
-## License
-
- * Copyright [Year] [Author]
-
- * Licensed under the [License Name] license
-
-
-## Changelog
-
- * [Year]: [Changes]
-
-## Authors
-
- * [Author Name]
-
-
-This project is maintained by [Author Name].
-
-
-Contact us at [Author Email] for further information.
+* Python 3.x
+* Groq API
+* Llama 4
+* python-dotenv
